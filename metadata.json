@@ -1,0 +1,6 @@
+{
+  "name": "NailTry AI",
+  "description": "AI-powered mobile-first nail try-on application that analyzes your hand and simulates beautiful manicure styles directly on your fingers.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

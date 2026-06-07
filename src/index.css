@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "PingFang SC", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --font-display: "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  
+  --color-organic-bg: #FFFFFF;
+  --color-organic-text: #222222;
+  --color-organic-muted: #666666;
+  --color-organic-light: #F7F7F7;
+  --color-organic-primary: #FFD100;
+  --color-organic-secondary: #FF7A1A;
+  --color-organic-dark: #1A1A1A;
+  --color-organic-border: #EEEEEE;
+}
+
+:root {
+  --mt-yellow: #FFD100;
+  --mt-yellow-2: #FFCC00;
+  --mt-yellow-light: #FFF4BF;
+  --mt-yellow-soft: #FFF8D8;
+  --mt-black: #1A1A1A;
+  --mt-text: #222222;
+  --mt-text-secondary: #666666;
+  --mt-text-tertiary: #999999;
+  --mt-bg: #F7F7F7;
+  --mt-card: #FFFFFF;
+  --mt-border: #EEEEEE;
+  --mt-price: #FF7A1A;
+  --mt-success: #20B26B;
+  --mt-error: #FF4D4F;
+  --mt-card-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --mt-float-shadow: 0 8px 20px rgba(255, 209, 0, 0.35);
+}
+
+/* Custom Animation Utilities */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes scan-line {
+  0% { top: 10%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 90%; opacity: 0; }
+}
+
+@keyframes progress-load {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 15s linear infinite;
+}
+
+.animate-scan {
+  animation: scan-line 2.8s ease-in-out infinite;
+}
+
+.animate-progress {
+  animation: progress-load 3s cubic-bezier(0.1, 0.8, 0.2, 1) infinite;
+}
+
+/* Base custom styles to optimize layout presentation */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--mt-bg);
+  color: var(--mt-text);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Custom scrollbar configurations */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Smooth range slider track */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--mt-yellow);
+  cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(255, 209, 0, 0.2);
+  transition: transform 0.1s ease;
+}
+
+input[type="range"] {
+  accent-color: var(--mt-yellow);
+}
+
+input[type="range"]::-webkit-slider-thumb:active {
+  transform: scale(1.3);
+}
